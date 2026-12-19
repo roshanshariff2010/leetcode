@@ -1,0 +1,17 @@
+class Solution:
+    def isValidBST(self, root: TreeNode | None) -> bool:
+        l1=[]
+        def inorder(root):
+            if root is None:
+                return
+            inorder(root.left)
+            l1.append(root.val)
+            inorder(root.right)
+        
+        inorder(root)
+        for i in range(len(l1)-1):
+            if l1[i]<l1[i+1]:
+                i=i+1
+            else:
+                return False
+        return True
